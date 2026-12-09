@@ -57,8 +57,14 @@ a convert are free. When a job ends, Claude says what it cost.
 ## What the plugin is
 
 CloudBake's hosted MCP server (`https://cloudbake.ai/mcp`, with OAuth sign-in) and a skill that tells Claude how to
-use it well. Your files go straight from your computer to CloudBake's storage with `curl`, and the frames come
-straight back the same way. [Privacy](https://cloudbake.ai/privacy) · [Terms](https://cloudbake.ai/terms) ·
+use it well.
+
+**Where your data goes.** The tools talk only to cloudbake.ai. Files do not pass through them: `upload`, `download`
+and `video` answer `curl` lines, and Claude runs them on your computer. They send a .blend to, and fetch frames from,
+CloudBake's own storage on Cloudflare R2 (`<account>.r2.cloudflarestorage.com`), through links signed for one file
+that last an hour. CloudBake keeps your account (name, email address) and a record of your jobs; uploads and what a
+job made are deleted after 14 days. The tools send Claude your email address (from `whoami`) and your jobs' state,
+cost and links, nothing else. The [privacy notice](https://cloudbake.ai/privacy) has the whole of it. [Privacy](https://cloudbake.ai/privacy) · [Terms](https://cloudbake.ai/terms) ·
 [Support](https://cloudbake.ai/support)
 
 ## License
