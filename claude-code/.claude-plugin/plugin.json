@@ -1,0 +1,20 @@
+{
+  "name": "cloudbake",
+  "displayName": "CloudBake",
+  "version": "1.0.0",
+  "description": "Render Blender scenes on cloud GPUs from Claude Code: send a .blend from your project, and the frames come back into it. Makes an MP4 of a render, a 3D Gaussian splat of a scene, and converts to .glb, .fbx and .usdz too.",
+  "author": {
+    "name": "CloudBake",
+    "email": "hello@cloudbake.ai",
+    "url": "https://cloudbake.ai"
+  },
+  "homepage": "https://cloudbake.ai",
+  "repository": "https://github.com/Darkmatter-AI/cloudbake-claude-plugin",
+  "license": "MIT",
+  "keywords": ["blender", "render", "gpu", "cycles", "3d", "gaussian-splat", "glb", "usdz"],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://cloudbake.ai/docs/connect",
+  "supportUrl": "https://cloudbake.ai/support",
+  "privacyPolicyUrl": "https://cloudbake.ai/privacy",
+  "termsOfServiceUrl": "https://cloudbake.ai/terms"
+}

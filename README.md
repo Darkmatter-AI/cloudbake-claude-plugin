@@ -1,39 +1,34 @@
 # CloudBake for Claude Code, Codex and Grok
 
-Render Blender scenes on cloud GPUs without leaving Claude Code. Ask for frames of a .blend in your project:
+Render Blender scenes on cloud GPUs without leaving your coding agent. Ask for frames of a .blend in your project:
 the file goes to [CloudBake](https://cloudbake.ai), a cloud GPU renders it, and the frames are saved back into
-your project. It converts scenes to .glb, .fbx and .usdz too.
+your project. It also makes an MP4 of a render and converts scenes to .glb, .fbx and .usdz; in Claude Code and
+Codex, it makes 3D Gaussian splats too.
 
 ```
 > Render frames 1 to 24 of kitchen.blend and put them in renders/
 
-⏺ cloudbake - render (file: "kitchen.blend", frames: "1-24")
+⏺ cloudbake - upload (name: "kitchen.blend")
+⏺ cloudbake - render (upload: "up_…", frames: "1-24")
 ⏺ cloudbake - status (job: "rq_…", wait: true)
 ⏺ cloudbake - download (job: "rq_…", folder: "renders")
-  ⎿ Saved 24 files in renders/
 ```
 
-This repository is a plugin for three coding agents, from the same files:
+This repository holds a plugin for three coding agents:
 
-- **Claude Code**: the plugin below, with its own small server that sends the .blend and saves the frames.
-- **Codex** (OpenAI): [Codex](#codex) further down. It uses CloudBake's hosted server and signs in with your
-  CloudBake account: no key to make.
-- **Grok Build** (xAI's coding agent): [Grok Build](#grok-build). It installs the Claude Code plugin as it is.
+- **Claude Code**: `claude-code/`. CloudBake's hosted server, signed in with your CloudBake account (no key), and a
+  skill that tells Claude how to render well.
+- **Codex** (OpenAI): `codex/`, the same server and skill for Codex. See [Codex](#codex).
+- **Grok Build** (xAI's coding agent): the repository's root, a small local server that uses an API key. See
+  [Grok Build](#grok-build).
 
 Grok through the xAI API is at [Grok through the xAI API](#grok-through-the-xai-api). ChatGPT and claude.ai
 connect to CloudBake without a plugin: see [Connect AI](https://cloudbake.ai/docs/connect).
 
-## What you need
+You need a CloudBake account. CloudBake is invite-only for now: [request access](https://cloudbake.ai). Every
+account starts with $5 of credit.
 
-- **Claude Code.** `claude --version` says which you have.
-- **Node.js 20 or later.** The plugin's small server runs on it. `node --version` says which you have; get it
-  from [nodejs.org](https://nodejs.org) or with `brew install node`.
-- **A CloudBake account and an API key.** CloudBake is invite-only for now:
-  [request access](https://cloudbake.ai/#access). Once you are in, open
-  [Connections](https://cloudbake.ai/app/connections), make a key and copy it. It is shown once.
-  Every account starts with $5 of credit.
-
-## Install
+## Claude Code
 
 In Claude Code, type these two commands:
 
@@ -45,36 +40,27 @@ In Claude Code, type these two commands:
 /plugin install cloudbake@cloudbake
 ```
 
-The install asks for your **CloudBake API key**: paste it there, never into the chat. Claude Code keeps it in
-your system's credential store, not in a settings file. If it does not ask, run
-`/plugin configure cloudbake@cloudbake`.
-
-Then run `/reload-plugins`, or restart Claude Code, so the plugin's server starts.
-
-On Claude Code 2.1.275 or later, one command does both: `/plugin install cloudbake --marketplace Darkmatter-AI/cloudbake-claude-plugin`.
-
-To check it works, ask: **"Which CloudBake account am I using?"** Claude answers with your email address
-and the last four characters of the key.
-
-**From a shell instead of a session.** `claude plugin marketplace add Darkmatter-AI/cloudbake-claude-plugin`, then
-`claude plugin install cloudbake@cloudbake`. The shell does not ask for the key: set it in a session with
-`/plugin configure cloudbake@cloudbake`, or export `CLOUDBAKE_API_KEY` in the shell that starts Claude Code.
-
-## Render
+Then `/reload-plugins`, type `/mcp`, pick **cloudbake** and sign in: the browser opens CloudBake, you click
+**Allow**. To check it works, ask: **"Which CloudBake account am I using?"**
 
 Ask in your own words:
 
 - "Render frame 1 of kitchen.blend with CloudBake."
 - "Render frames 1-120 of cave_walk.blend at 1920x1080, 128 samples, into renders/cave."
-- "Convert kitchen.blend to .glb and .usdz."
 - "Make an MP4 of that render, leaving out frames 25-30."
-- `/cloudbake:render kitchen.blend 1-24`
+- "Make a splat of the statue in museum.blend."
+- "Convert kitchen.blend to .glb and .usdz."
 
-The first time, Claude Code asks you to allow the cloudbake tools. Claude checks the scene, renders one test
-frame first and shows it to you, then asks before the rest. A first frame takes about a minute, while a GPU
-starts. Each
-job also shows on [Requests](https://cloudbake.ai/app/requests), and what it cost on
-[Credits](https://cloudbake.ai/app/credits).
+Claude checks the scene, renders one test frame first and shows it to you, then asks before the rest. It sends
+files and saves frames with `curl` lines the server gives it. More in [claude-code/README.md](claude-code/README.md).
+
+**Upgrading from 0.4 or earlier**, which ran a local server with an API key: update (below), then `/mcp` to sign
+in. The key is no longer used; revoke it in [Connections](https://cloudbake.ai/app/connections). Already added
+CloudBake with `claude mcp add … https://cloudbake.ai/mcp`? Claude Code uses that one and skips the plugin's copy
+of the same server; the plugin still adds the skill.
+
+- Update: `/plugin marketplace update cloudbake`, then `/plugin update cloudbake@cloudbake` and `/reload-plugins`.
+- Remove: `/plugin uninstall cloudbake@cloudbake`, and `/plugin marketplace remove cloudbake`.
 
 ### Before you send a scene
 
@@ -89,8 +75,8 @@ sentence that says what to change, and costs nothing.
 ### What it costs
 
 GPU time is paid from your CloudBake credit. A small test frame costs about a cent; big frames with many
-samples cost more. A convert runs on a CPU and is free. When a job ends, `status` says what it cost, so after a
-test frame Claude can say what the whole job would cost.
+samples cost more, and a splat about $1.75. A convert and an MP4 are free. When a job ends, `status` says what it
+cost, so after a test frame Claude can say what the whole job would cost.
 
 An account runs 3 jobs at once, and a job beyond that is refused, not queued. Claude puts the frames of an
 animation in one job (up to 2,000 frames) rather than starting many.
@@ -130,7 +116,8 @@ sandbox has none, Codex asks before running them.
 ## Grok Build
 
 [Grok Build](https://docs.x.ai/build/overview), xAI's coding agent, reads Claude Code plugins, so it installs this
-one as it is: the same server, which sends the .blend from your project and saves the frames into it.
+one from the repository's root: a small local server, on Node.js 20 or later, which sends the .blend from your
+project and saves the frames into it. It has no `splat` yet.
 
 ```bash
 grok plugin install Darkmatter-AI/cloudbake-claude-plugin
@@ -189,13 +176,7 @@ or a link to a .blend (`url`). The frames come back as links. A sample frame tak
 the tokens are paid from your xAI credit. xAI stops a tool call after 60 seconds, and `status` with `wait` can
 wait up to 90, so the first wait may come back as a timeout: Grok calls `status` again, and the job is not affected.
 
-## Update or remove
-
-- Update: `/plugin marketplace update cloudbake`, then `/plugin update cloudbake@cloudbake` and `/reload-plugins`.
-- Remove: `/plugin uninstall cloudbake@cloudbake`, and `/plugin marketplace remove cloudbake`. Revoke the key in
-  [Connections](https://cloudbake.ai/app/connections) if you no longer use it.
-
-## The tools
+## The local server's tools (Grok Build)
 
 | Tool | What it does |
 | --- | --- |
@@ -215,26 +196,30 @@ back.
 
 | Path | What it is |
 | --- | --- |
-| `.claude-plugin/plugin.json` | The plugin: name, version, and the API key it asks for (`userConfig.api_key`, sensitive). |
-| `.claude-plugin/marketplace.json` | The marketplace this repository is, listing the plugin at its root. |
+| `claude-code/` | The Claude Code plugin, the one listed in Claude's plugin directory: `.claude-plugin/plugin.json` (its listing and icon), `.mcp.json` (the hosted server, with OAuth), `skills/render/SKILL.md`, its README and LICENSE. |
+| `.claude-plugin/marketplace.json` | The marketplace this repository is, listing the Claude Code plugin in `claude-code/`. |
+| `.claude-plugin/plugin.json` | The root plugin, with the local server and the API key it asks for (`userConfig.api_key`, sensitive). Grok Build installs it; Claude Code no longer does. |
 | `.agents/plugins/marketplace.json` | The marketplace Codex reads, listing the Codex plugin in `codex/`. |
 | `codex/` | The Codex plugin, on its own so Codex installs only it: `.codex-plugin/plugin.json` (its listing), `.mcp.json` (the hosted server, with OAuth), `skills/render/SKILL.md` and `assets/icon.png`. |
 | `.grok-plugin/plugin.json` | What Grok Build lists. It uses `.mcp.json` and `skills/` as Claude Code does. |
 | `grok/render-with-grok.mjs` | Grok through the xAI API, in one request. |
-| `.mcp.json` | Starts the server with `node`, and passes it the key and the project folder. |
-| `server/cloudbake-mcp.mjs` | The MCP server for Claude Code and Grok Build: plain Node, no packages, over stdio. Its key comes from the plugin, `CLOUDBAKE_API_KEY`, or `~/.config/cloudbake/api_key`. |
-| `skills/render/SKILL.md` | How Claude (and Grok Build) render with it: check the scene, one test frame first, follow, download, an MP4. |
+| `.mcp.json` | Starts the local server with `node`, and passes it the key and the project folder. |
+| `server/cloudbake-mcp.mjs` | The local MCP server, for Grok Build: plain Node, no packages, over stdio. Its key comes from the plugin, `CLOUDBAKE_API_KEY`, or `~/.config/cloudbake/api_key`. |
+| `skills/render/SKILL.md` | How Grok Build renders with the local server: check the scene, one test frame first, follow, download, an MP4. |
 | `test/` | Tests of the server against a fake API (`fake-api.mjs`). |
 
 - **Test:** `node --test test/*.mjs` (Node 22 or later, for the fake API's PNG). Nothing is sent to CloudBake.
-- **Check the manifests:** `claude plugin validate .` and `grok plugin validate .`. Codex has no validator:
+- **Check the manifests:** `claude plugin validate ./claude-code --strict`, `claude plugin validate .` and `grok plugin validate .`. Codex has no validator:
   `codex plugin marketplace add /path/to/this/repo`, then `codex plugin add cloudbake@cloudbake`, installs it from here.
   `codex/` holds no server: Codex copies the whole plugin folder, and an agent that finds a server there may run it.
-- **Try it in Claude Code without spending:** `node test/fake-api.mjs --serve` prints the variables to start
-  Claude Code with. Then `claude --plugin-dir /path/to/this/repo` in a folder with a .blend. A `--plugin-dir`
-  load does not ask for the key, so the shell's `CLOUDBAKE_API_KEY` is used.
-- **Release a change:** bump `version` in `.claude-plugin/plugin.json`,
-  `codex/.codex-plugin/plugin.json`, `.grok-plugin/plugin.json` and `VERSION` in the server, together. People stay on the version they have until it changes.
+- **Try the Claude Code plugin from here:** `claude --plugin-dir /path/to/this/repo/claude-code` in a folder with a
+  .blend, then `/mcp` to sign in. If you also added CloudBake with `claude mcp add`, Claude Code uses that server and
+  skips the plugin's (the same address).
+- **Try the local server without spending:** `node test/fake-api.mjs --serve` prints the variables to start an agent
+  with, then `claude --plugin-dir /path/to/this/repo`.
+- **Release a change:** bump `version` in the plugins it touches: `claude-code/.claude-plugin/plugin.json`,
+  `codex/.codex-plugin/plugin.json`, or for the local server `.claude-plugin/plugin.json`, `.grok-plugin/plugin.json`
+  and `VERSION` in the server, together. People stay on the version they have until it changes.
 
 Questions and problems: [open an issue](https://github.com/Darkmatter-AI/cloudbake-claude-plugin/issues), or
 write to hello@cloudbake.ai.

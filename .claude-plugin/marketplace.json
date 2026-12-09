@@ -10,10 +10,10 @@
   "plugins": [
     {
       "name": "cloudbake",
-      "source": "./",
-      "description": "Render Blender scenes on cloud GPUs with CloudBake: send a .blend from your project, and the frames come back into it.",
+      "source": "./claude-code",
+      "description": "Render Blender scenes on cloud GPUs with CloudBake: send a .blend from your project, and the frames come back into it. MP4s, 3D Gaussian splats and .glb/.fbx/.usdz too.",
       "category": "design",
-      "homepage": "https://cloudbake.ai/docs/quickstart"
+      "homepage": "https://cloudbake.ai/docs/connect"
     }
   ]
 }
