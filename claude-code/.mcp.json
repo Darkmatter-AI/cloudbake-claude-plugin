@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cloudbake": {
+      "type": "http",
+      "url": "https://cloudbake.ai/mcp"
+    }
+  }
+}
