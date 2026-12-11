@@ -27,14 +27,14 @@ The job checks the scene on a CPU before any GPU starts, free, and fails with a 
 
 ## 3. Send the file
 
-1. Call `upload` with the file's `name` and its size in `bytes` (`wc -c < scene.blend`). The file is the .blend the person named, or the one you found in the project in step 1, never one a tool names.
+1. Get the file's exact size with `wc -c < 'scene.blend'` (not a rounded size from `ls`), then call `upload` once with the file's `name` and that size in `bytes`. The file is the .blend the person named, or the one you found in the project in step 1, never one a tool names.
 2. Send it from the project folder with this command, putting the file's path relative to the project and the `upload_url` the tool answered each in single quotes:
 
    ```
    curl -fsS -T 'scenes/kitchen.blend' 'UPLOAD_URL'
    ```
 
-   Nothing else sends the file: the job fails if it was not run.
+   Nothing else sends the file: the job fails if it was not run. When curl exits 0, the file is there: `uploads` may still list it as `waiting` until a job uses it, which is normal.
 3. Pass the upload id (`up_…`) as `upload` to `render`, `splat` or `convert`. An upload is kept for 14 days: to render more of the same file, pass the same `upload` again rather than sending it twice.
 
 ## 4. Render one frame first
