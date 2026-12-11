@@ -1,7 +1,7 @@
 {
   "name": "cloudbake",
   "displayName": "CloudBake",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Render Blender scenes on cloud GPUs from Claude Code: send a .blend from your project, and the frames come back into it. Makes an MP4 of a render, a 3D Gaussian splat of a scene, and converts to .glb, .fbx and .usdz too.",
   "author": {
     "name": "CloudBake",
