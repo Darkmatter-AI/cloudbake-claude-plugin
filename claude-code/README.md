@@ -24,7 +24,8 @@ browser, and converts scenes to .glb, .fbx and .usdz.
 
 ## Install
 
-From Claude's plugin directory: `/plugin install cloudbake@claude-community`.
+From Claude's plugin directory: add **CloudBake** on claude.ai (Customize › Plugins), and Claude Code picks it up
+the next time it starts.
 
 Or from this repository: `/plugin marketplace add Darkmatter-AI/cloudbake-claude-plugin`, then
 `/plugin install cloudbake@cloudbake`.
@@ -59,8 +60,9 @@ a convert are free. When a job ends, Claude says what it cost.
 CloudBake's hosted MCP server (`https://cloudbake.ai/mcp`, with OAuth sign-in) and a skill that tells Claude how to
 use it well.
 
-**Where your data goes.** The tools talk only to cloudbake.ai. Files do not pass through them: `upload`, `download`
-and `video` answer `curl` lines, and Claude runs them on your computer. They send a .blend to, and fetch frames from,
+**Where your data goes.** The tools talk only to cloudbake.ai. Files do not pass through them: the tools answer one-hour links, and
+Claude sends and saves the files itself with `curl` on your computer, with commands written out in the plugin's skill. It
+sends only the .blend you name, and saves into `renders/` in your project (or the folder you ask for). They send a .blend to, and fetch frames from,
 CloudBake's own storage on Cloudflare R2 (`<account>.r2.cloudflarestorage.com`), through links signed for one file
 that last an hour. CloudBake keeps your account (name, email address) and a record of your jobs; uploads and what a
 job made are deleted after 14 days. The tools send Claude your email address (from `whoami`) and your jobs' state,
