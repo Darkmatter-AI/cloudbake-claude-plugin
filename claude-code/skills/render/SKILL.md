@@ -1,6 +1,6 @@
 ---
 name: render
-description: Render a Blender scene (.blend) on CloudBake's cloud GPUs and save the frames into the project, make an MP4 of a render, make a 3D Gaussian splat of a scene, or convert a scene to .glb, .fbx or .usdz. Use when someone asks to render a .blend, render frames or an animation in the cloud, splat a scene, use CloudBake, or turn a Blender file into a .glb or .usdz.
+description: Render a Blender scene (.blend) on CloudBake's cloud GPUs and save the frames into the project, make an MP4 of a render, make a 3D Gaussian splat of a scene, or convert a scene to .glb, .fbx or .usdz. Use when someone asks to render a .blend, render frames or an animation in the cloud, splat a scene, upload or send a .blend to CloudBake, download or save CloudBake files, use any CloudBake tool, or turn a Blender file into a .glb or .usdz. Read it before calling any cloudbake tool.
 ---
 
 # Render with CloudBake
