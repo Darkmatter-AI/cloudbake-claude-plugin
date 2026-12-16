@@ -8,7 +8,7 @@ scenes to .glb, .fbx and .usdz.
 ## What you need
 
 - **Claude Code.**
-- **A CloudBake account.** CloudBake is invite-only for now: request access on CloudBake's website. Every account
+- **A CloudBake account.** CloudBake is invite-only for now: ask CloudBake for an invite. Every account
   starts with 5 US dollars of credit. There is no key to make: the plugin signs in with your CloudBake account.
 
 The first time you use it, Claude Code asks you to sign in to CloudBake: your browser opens CloudBake, you click
@@ -23,7 +23,7 @@ The first time you use it, Claude Code asks you to sign in to CloudBake: your br
 - "Convert kitchen.blend to .glb and .usdz."
 
 Claude checks the scene, renders one test frame first and shows it to you, then asks before the rest. Each job is
-also listed under Requests on CloudBake's website, and what it cost under Credits.
+also listed under Requests in your CloudBake account, and what it cost under Credits.
 
 ## Before you send a scene
 
@@ -41,13 +41,13 @@ An MP4 and a convert are free. When a job ends, Claude says what it cost.
 CloudBake's hosted MCP server, with sign-in through your CloudBake account, and a skill that tells Claude how to
 use it well.
 
-**Where your data goes.** The tools talk only to CloudBake. Files do not pass through them: the tools answer links
-that work for one hour, and Claude Code sends and saves the files itself with curl on your computer, as the
-plugin's skill describes. It sends only the .blend you name, and saves into `renders/` in your project (or the
-folder you ask for). The files go to, and come back from, CloudBake's own storage on Cloudflare R2, through links
-signed for one file. CloudBake keeps your account (name, email address) and a record of your jobs; uploads and what
-a job made are deleted after 14 days. The tools send Claude your email address and your jobs' state, cost and
-links, nothing else. CloudBake's privacy notice, linked from this listing, has the whole of it.
+**Where your data goes.** The tools talk only to CloudBake. Files do not pass through them: for each file, a tool
+answers a one-hour address signed for that one file, and Claude Code sends or saves the file itself on your
+computer, as the plugin's skill describes. It sends only the .blend you name, and saves into a renders folder in
+your project (or the folder you ask for). The files go to, and come back from, CloudBake's own storage on Cloudflare
+R2. CloudBake keeps your account (name, email address) and a record of your jobs; uploads and what a job made are
+deleted after 14 days. The tools send Claude your email address and your jobs' state and cost, nothing else.
+CloudBake's privacy notice, named in this listing, has the whole of it.
 
 ## License
 
