@@ -1,0 +1,17 @@
+{
+  "name": "cloudbake",
+  "displayName": "CloudBake",
+  "description": "Render Blender scenes on cloud GPUs from Antigravity: send a .blend from your project, and the frames come back into it. Makes an MP4 of a render, a 3D Gaussian splat of a scene, and converts scenes to .glb, .fbx or .usdz. It renders the scene you built; it does not generate images with AI.",
+  "version": "1.0.0",
+  "logo": "./assets/logo.png",
+  "author": { "name": "CloudBake", "email": "hello@cloudbake.ai", "url": "https://cloudbake.ai" },
+  "homepage": "https://cloudbake.ai/docs/connect",
+  "repository": "https://github.com/Darkmatter-AI/cloudbake-claude-plugin",
+  "license": "MIT",
+  "keywords": ["blender", "render", "gpu", "cycles", "3d", "gaussian-splat", "glb", "usdz"],
+  "suggestedPrompts": [
+    "Render frame 1 of the CloudBake sample scene and show it to me",
+    "Render frames 1-24 of scene.blend with CloudBake into renders/",
+    "Convert scene.blend to .glb with CloudBake"
+  ]
+}
