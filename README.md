@@ -78,7 +78,10 @@ GPU time is paid from your CloudBake credit. A small test frame costs about a ce
 samples cost more, and a splat about $1.75. A convert and an MP4 are free. When a job ends, `status` says what it
 cost, so after a test frame Claude can say what the whole job would cost.
 
-An account runs 3 jobs at once, and a job beyond that is refused, not queued. Claude puts the frames of an
+A new account starts with $1 of free credit and runs 1 job at a time, so one person can't make many free
+accounts. Saving a card (nothing is charged; Stripe keeps it) lifts that to 3 jobs at once and adds $4 of free
+credit. You can do it from the chat: ask for a link to save a card, or use the Credits page on cloudbake.ai.
+A job beyond the limit is refused, not queued. Claude puts the frames of an
 animation in one job (up to 2,000 frames) rather than starting many.
 
 ## Codex
