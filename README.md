@@ -14,19 +14,21 @@ makes 3D Gaussian splats too.
 ⏺ cloudbake - download (job: "rq_…", folder: "renders")
 ```
 
-This repository holds a plugin for two coding agents:
+This repository holds a plugin for three coding agents:
 
 - **Claude Code**: `claude-code/`. CloudBake's hosted server, signed in with your CloudBake account (no key), and a
   skill that tells Claude how to render well.
 - **Grok Build** (xAI's coding agent): the repository's root, a small local server that uses an API key. See
   [Grok Build](#grok-build).
+- **Antigravity** (Google's coding agent): `antigravity/`. CloudBake's hosted server, signed in with your CloudBake
+  account (no key), and the same render skill. See [Antigravity](#antigravity).
 
 Codex and ChatGPT take CloudBake from OpenAI's plugin directory: see [Codex](#codex). Grok through the xAI API is at
 [Grok through the xAI API](#grok-through-the-xai-api). claude.ai connects to CloudBake without a plugin: see
 [Connect AI](https://cloudbake.ai/docs/connect).
 
-You need a CloudBake account. CloudBake is invite-only for now: [request access](https://cloudbake.ai). Every
-account starts with $5 of credit.
+You need a CloudBake account: anyone can [make one](https://cloudbake.ai) with GitHub or Google. Every account
+starts with free credit.
 
 ## Claude Code
 
@@ -90,6 +92,21 @@ Codex takes CloudBake from OpenAI's plugin directory, the same listing as ChatGP
 The Codex plugin that was here (`codex/` and `.agents/plugins/marketplace.json`) is retired. If you added it, take it
 out with `codex plugin remove cloudbake@cloudbake` and `codex plugin marketplace remove cloudbake`, then add
 CloudBake from the directory.
+
+## Antigravity
+
+Until CloudBake is in Antigravity's plugin marketplace, install the plugin from a copy of this repository:
+
+```
+git clone https://github.com/Darkmatter-AI/cloudbake-claude-plugin
+agy plugin install ./cloudbake-claude-plugin/antigravity
+```
+
+Then open the MCP servers (Customizations › Installed › MCP Servers in the app, `/mcp` in the CLI) and click
+**Authenticate** next to cloudbake: the browser opens CloudBake, you click **Allow**. To check, ask **"Which
+CloudBake account am I using?"** More in [antigravity/README.md](antigravity/README.md).
+
+Only want the server, without the skill? `agy mcp add cloudbake https://cloudbake.ai/mcp` does that.
 
 ## Grok Build
 
@@ -185,13 +202,14 @@ back.
 | `test/` | Tests of the server against a fake API (`fake-api.mjs`). |
 
 - **Test:** `node --test test/*.mjs` (Node 22 or later, for the fake API's PNG). Nothing is sent to CloudBake.
-- **Check the manifests:** `claude plugin validate ./claude-code --strict`, `claude plugin validate .` and `grok plugin validate .`.
+- **Check the manifests:** `claude plugin validate ./claude-code --strict`, `claude plugin validate .`, `grok plugin validate .` and
+  `agy plugin validate --strict ./antigravity`.
 - **Try the Claude Code plugin from here:** `claude --plugin-dir /path/to/this/repo/claude-code` in a folder with a
   .blend, then `/mcp` to sign in. If you also added CloudBake with `claude mcp add`, Claude Code uses that server and
   skips the plugin's (the same address).
 - **Try the local server without spending:** `node test/fake-api.mjs --serve` prints the variables to start an agent
   with, then `claude --plugin-dir /path/to/this/repo`.
-- **Release a change:** bump `version` in the plugins it touches: `claude-code/.claude-plugin/plugin.json`,
+- **Release a change:** bump `version` in the plugins it touches: `claude-code/.claude-plugin/plugin.json`, `antigravity/plugin.json`,
   or for the local server `.claude-plugin/plugin.json`, `.grok-plugin/plugin.json`
   and `VERSION` in the server, together. People stay on the version they have until it changes.
 
