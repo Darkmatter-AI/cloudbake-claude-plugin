@@ -177,7 +177,7 @@ back.
 
 | Path | What it is |
 | --- | --- |
-| `claude-code/` | The Claude Code plugin, the one listed in Claude's plugin directory: `.claude-plugin/plugin.json` (its listing and icon), `.mcp.json` (the hosted server, with OAuth), `skills/render/SKILL.md`, its README and LICENSE. |
+| `claude-code/` | The Claude Code plugin, the one listed in Claude's plugin directory: `.claude-plugin/plugin.json` (its listing), `icon.png` (the listing icon, also kept beside `plugin.json`), `.mcp.json` (the hosted server, with OAuth), `skills/render/SKILL.md`, its README and LICENSE. |
 | `.claude-plugin/marketplace.json` | The marketplace this repository is, listing the Claude Code plugin in `claude-code/`. |
 | `.claude-plugin/plugin.json` | The root plugin, with the local server and the API key it asks for (`userConfig.api_key`, sensitive). Grok Build installs it; Claude Code no longer does. |
 | `.grok-plugin/plugin.json` | What Grok Build lists. It uses `.mcp.json` and `skills/` as Claude Code does. |
